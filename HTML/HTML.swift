@@ -9,6 +9,9 @@ public enum HTML {
 	public static func html() -> Node { Node(tag: "html") }
 	public static func head() -> Node { Node(tag: "head") }
 	public static func body() -> Node { Node(tag: "body") }
+	public static func meta() -> Node { Node(tag: "meta", selfClosing: true) }
+	public static func link() -> Node { Node(tag: "link", selfClosing: true) }
+	public static func title() -> Node { Node(tag: "title") }
 	public static func header() -> Node { Node(tag: "header") }
 	public static func footer() -> Node { Node(tag: "footer") }
 	public static func main() -> Node { Node(tag: "main") }
@@ -27,6 +30,7 @@ public enum HTML {
 	public static func b() -> Node { Node(tag: "b") }
 	public static func i() -> Node { Node(tag: "i") }
 	public static func a() -> Node { Node(tag: "a") }
+	public static func svg() -> Node { Node(tag: "svg") }
 	public static func img() -> Node { Node(tag: "img", selfClosing: true) }
 	public static func input() -> Node { Node(tag: "input", selfClosing: true) }
 	public static func div() -> Node { Node(tag: "div") }
