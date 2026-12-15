@@ -13,8 +13,31 @@ extension HTML {
 
 
 extension String: HTML.Content {
-	public func serialize(into result: inout String, indentation: String) {
-		result.append(self)
+	public func serialize(into result: inout String, indentation: String = "") {
+		result.reserveCapacity(self.count)
+		for char in self {
+			switch char {
+				case "&":  result += "&amp;"
+				case "<":  result += "&lt;"
+				case ">":  result += "&gt;"
+				case "\"": result += "&quot;"
+				case "'":  result += "&#39;"
+				default: result.append(char)
+			}
+		}
+	}
+	
+	var htmlEscaped: String {
+		var result = ""
+		serialize(into: &result)
+		return result
+	}
+}
+
+
+extension HTML.RawText: HTML.Content {
+	public func serialize(into result: inout String, indentation: String = "") {
+		result.append(self.value)
 	}
 }
 
@@ -27,7 +50,7 @@ extension HTML.Node: HTML.Content {
 			suffix = ""
 		} else {
 			let pairs = attributes.map {
-				"\($0.key)=\"\($0.value)\""
+				"\($0.key)=\"\($0.value.htmlEscaped)\""
 			}
 			suffix = " \(pairs.joined(separator: " "))"
 		}
