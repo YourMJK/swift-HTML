@@ -50,7 +50,11 @@ extension HTML.Node: HTML.Content {
 			suffix = ""
 		} else {
 			let pairs = attributes.map {
-				"\($0.key)=\"\($0.value.htmlEscaped)\""
+				if let value = $0.value {
+					"\($0.key)=\"\(value.htmlEscaped)\""
+				} else {
+					$0.key
+				}
 			}
 			suffix = " \(pairs.joined(separator: " "))"
 		}

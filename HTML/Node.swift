@@ -10,12 +10,12 @@ import OrderedCollections
 extension HTML {
 	public class Node {
 		public let tag: String
-		public var attributes: OrderedDictionary<String, String>
+		public var attributes: OrderedDictionary<String, String?>
 		public var content: [Content]
 		let selfClosing: Bool
 		var indent: Bool = false
 		
-		public init(tag: String, attributes: OrderedDictionary<String, String> = [:], content: [Content] = [], selfClosing: Bool = false) {
+		public init(tag: String, attributes: OrderedDictionary<String, String?> = [:], content: [Content] = [], selfClosing: Bool = false) {
 			self.tag = tag
 			self.attributes = attributes
 			self.content = content
@@ -31,7 +31,7 @@ extension HTML {
 			return self
 		}
 		
-		@discardableResult public func attribute(key: String, value: String) -> Self {
+		@discardableResult public func attribute(key: String, value: String?) -> Self {
 			attributes[key] = value
 			return self
 		}
