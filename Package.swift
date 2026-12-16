@@ -18,5 +18,10 @@ let package = Package(
 			],
 			path: "HTML"
 		),
+		.testTarget(
+			name: "HTMLTest",
+			dependencies: ["HTML"],
+			path: "Tests"
+		),
 	]
 )
