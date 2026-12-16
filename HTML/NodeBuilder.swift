@@ -44,3 +44,26 @@ extension HTML.Node: HTML.NodeBuilder {
 		return self
 	}
 }
+
+
+extension HTML.Document: HTML.NodeBuilder {
+	@discardableResult public func content(_ element: () -> HTML.Content) -> Self {
+		root.content(element)
+		return self
+	}
+	
+	@discardableResult public func content(_ elements: () -> [HTML.Content]) -> Self {
+		root.content(elements)
+		return self
+	}
+	
+	@discardableResult public func attribute(key: String, value: String?) -> Self {
+		root.attribute(key: key, value: value)
+		return self
+	}
+	
+	@discardableResult public func indent(_ value: Bool = true) -> Self {
+		root.indent(value)
+		return self
+	}
+}
