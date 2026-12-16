@@ -47,8 +47,10 @@ import Testing
 	let tag = HTML.Node(tag: "tag", attributes: [
 		"key": "value"
 	], selfClosing: true)
-	tag.attribute(key: "second", value: "2")
-	tag.attribute(key: "novalue", value: nil)
+	tag.attributes {[
+		"second": "2",
+		"novalue": nil,
+	]}
 	
 	#expect(tag.serialize() == #"<tag key="value" second="2" novalue>"#)
 }

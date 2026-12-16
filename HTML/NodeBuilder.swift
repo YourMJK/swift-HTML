@@ -10,6 +10,7 @@ extension HTML {
 		@discardableResult func content(_ element: () -> Content) -> Self
 		@discardableResult func content(_ elements: () -> [Content]) -> Self
 		@discardableResult func attribute(key: String, value: String?) -> Self
+		@discardableResult func attributes(_ elements: () -> Attributes) -> Self
 		@discardableResult func indent(_ value: Bool) -> Self
 	}
 }
@@ -39,6 +40,13 @@ extension HTML.Node: HTML.NodeBuilder {
 		return self
 	}
 	
+	@discardableResult public func attributes(_ elements: () -> HTML.Attributes) -> Self {
+		elements().forEach { (key, value) in
+			attributes[key] = value
+		}
+		return self
+	}
+	
 	@discardableResult public func indent(_ value: Bool = true) -> Self {
 		indent = value
 		return self
@@ -59,6 +67,11 @@ extension HTML.Document: HTML.NodeBuilder {
 	
 	@discardableResult public func attribute(key: String, value: String?) -> Self {
 		root.attribute(key: key, value: value)
+		return self
+	}
+	
+	@discardableResult public func attributes(_ elements: () -> HTML.Attributes) -> Self {
+		root.attributes(elements)
 		return self
 	}
 	
