@@ -4,6 +4,7 @@ A light-weight Swift Package library to easily generate common HTML.
 * Simple API with builder patterns
 * Dynamic manipulation of node contents
 * Serialization with optional indentation
+* Built-in escaping
 
 ## Example
 
@@ -19,16 +20,26 @@ body.content {
 	HTML.p().content {[
 		"Hello",
 		HTML.br(),
-		"World!"
+		"World & Universe!"
 	]}
 }
 
-print(body.serialize())
+// Serialize single nodes
+let bodyString = body.serialize()
+
+// Serialize whole documents
+let document = HTML.Document().indent().content {
+	body
+}
+print(document.serialize())
 ```
 
 ``` html
-<body>
-	<a href="https://example.org">Example</a>
-	<p>Hello<br>World!</p>
-</body>
+<!DOCTYPE html>
+<html>
+	<body>
+		<a href="https://example.org">Example</a>
+		<p>Hello<br>World &amp; Universe!</p>
+	</body>
+</html>
 ```
