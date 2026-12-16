@@ -6,7 +6,7 @@
 //
 
 extension HTML {
-	protocol NodeBuilder {
+	public protocol NodeBuilder {
 		@discardableResult func content(_ element: () -> Content) -> Self
 		@discardableResult func content(_ elements: () -> [Content]) -> Self
 		@discardableResult func attribute(key: String, value: String?) -> Self
