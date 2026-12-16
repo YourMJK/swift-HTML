@@ -1,0 +1,46 @@
+//
+//  NodeBuilder.swift
+//  swift-HTML
+//
+//  Created by YourMJK on 2026-12-16.
+//
+
+extension HTML {
+	protocol NodeBuilder {
+		@discardableResult func content(_ element: () -> Content) -> Self
+		@discardableResult func content(_ elements: () -> [Content]) -> Self
+		@discardableResult func attribute(key: String, value: String?) -> Self
+		@discardableResult func indent(_ value: Bool) -> Self
+	}
+}
+
+
+extension HTML.NodeBuilder {
+	@discardableResult public func id(_ value: String) -> Self { return attribute(key: "id", value: value) }
+	@discardableResult public func `class`(_ value: String) -> Self { return attribute(key: "class", value: value) }
+	@discardableResult public func src(_ value: String) -> Self { return attribute(key: "src", value: value) }
+	@discardableResult public func href(_ value: String) -> Self { return attribute(key: "href", value: value) }
+}
+
+
+extension HTML.Node: HTML.NodeBuilder {
+	@discardableResult public func content(_ element: () -> HTML.Content) -> Self {
+		content.append(element())
+		return self
+	}
+	
+	@discardableResult public func content(_ elements: () -> [HTML.Content]) -> Self {
+		content.append(contentsOf: elements())
+		return self
+	}
+	
+	@discardableResult public func attribute(key: String, value: String?) -> Self {
+		attributes[key] = value
+		return self
+	}
+	
+	@discardableResult public func indent(_ value: Bool = true) -> Self {
+		indent = value
+		return self
+	}
+}
