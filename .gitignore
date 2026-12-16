@@ -1,4 +1,5 @@
 .DS_Store
 
-.swiftpm
-Package.resolved
+/.build
+/.swiftpm
+/Package.resolved
